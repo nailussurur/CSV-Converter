@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCQ → Brightspace CSV | UoPeople Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0D2240;
+  --navy2:   #163362;
+  --blue:    #0093D0;
+  --blue2:   #00AEEF;
+  --cyan:    #00C8F0;
+  --orange:  #F47920;
+  --orange2: #FBAA3C;
+  --gold:    #FFD200;
+  --green:   #00A86B;
+  --red:     #E8354A;
+  --white:   #FFFFFF;
+  --offwhite:#F0F5FA;
+  --muted:   #8FA8C0;
+  --ink:     #0D2240;
+  --sans: 'Nunito', sans-serif;
+  --body: 'Nunito Sans', sans-serif;
+}
+
+html { font-size: 15px; }
+body {
+  font-family: var(--body);
+  background: var(--offwhite);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: var(--navy);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  position: relative;
+  overflow: hidden;
+}
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--orange), var(--gold));
+}
+
+.logo-area { display: flex; align-items: center; gap: 14px; }
+.logo-shield {
+  width: 40px; height: 44px;
+  background: var(--blue);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; flex-shrink: 0;
+}
+.logo-shield::after {
+  content: '';
+  position: absolute; inset: 4px;
+  background: var(--navy2);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 65%, 50% 100%, 0% 65%, 0% 15%);
+}
+.logo-shield span {
+  position: relative; z-index: 1;
+  font-family: var(--sans); font-size: 10px; font-weight: 900;
+  color: var(--cyan); letter-spacing: -0.3px;
+}
+.logo-text { line-height: 1; }
+.logo-text .top  { font-family: var(--sans); font-size: 10px; font-weight: 700; color: var(--cyan); letter-spacing: 0.08em; text-transform: uppercase; }
+.logo-text .main { font-family: var(--sans); font-size: 18px; font-weight: 800; color: white; letter-spacing: -0.3px; }
+.logo-text .sub  { font-family: var(--sans); font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1px; }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+.xp-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.xp-label { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 0.05em; }
+.xp-track { width: 120px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+.xp-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold), var(--orange));
+  width: 0%; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.level-badge {
+  font-family: var(--sans); font-size: 11px; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  color: var(--navy); padding: 3px 10px; border-radius: 99px;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--navy2) 0%, var(--navy) 60%);
+  padding: 1.6rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(0,174,239,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-bg-dot { position: absolute; border-radius: 50%; background: rgba(0,200,240,0.06); pointer-events: none; }
+.hero-text h2 {
+  font-family: var(--sans); font-size: 1.5rem; font-weight: 800;
+  color: white; letter-spacing: -0.02em; line-height: 1.2;
+}
+.hero-text h2 em { font-style: normal; color: var(--cyan); }
+.hero-text p { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+.hero-stats { display: flex; gap: 12px; flex-shrink: 0; }
+.hstat {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 10px 16px;
+  text-align: center; min-width: 72px;
+}
+.hstat .val { font-family: var(--sans); font-size: 22px; font-weight: 900; line-height: 1; }
+.hstat .lbl { font-family: var(--sans); font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 3px; }
+.hstat.blue   .val { color: var(--cyan); }
+.hstat.orange .val { color: var(--orange2); }
+.hstat.green  .val { color: #4CE89A; }
+
+/* MAIN */
+main { flex: 1; padding: 1.5rem 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+/* STEPS */
+.steps {
+  display: flex; align-items: stretch;
+  background: white; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(13,34,64,0.1);
+  box-shadow: 0 2px 8px rgba(13,34,64,0.06);
+}
+.step {
+  flex: 1; display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px; position: relative;
+  font-family: var(--sans); font-size: 13px; font-weight: 700;
+  color: var(--muted); transition: all 0.2s;
+}
+.step:not(:last-child)::after {
+  content: '›'; position: absolute; right: -2px; top: 50%;
+  transform: translateY(-50%); font-size: 22px;
+  color: rgba(13,34,64,0.15); z-index: 1;
+}
+.step.active { color: var(--navy); background: rgba(0,147,208,0.04); }
+.step.done   { color: var(--green); }
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+  background: rgba(143,168,192,0.15); color: var(--muted); transition: all 0.2s;
+}
+.step.active .step-num { background: var(--blue); color: white; }
+.step.done   .step-num { background: var(--green); color: white; }
+
+/* SETTINGS STRIP */
+.settings-strip {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(13,34,64,0.08);
+  box-shadow: 0 2px 12px rgba(13,34,64,0.06);
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  overflow: hidden;
+}
+.setting-block {
+  padding: 4px 18px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.setting-block:not(:last-child) {
+  border-right: 1px solid rgba(13,34,64,0.08);
+}
+.setting-block:first-child { padding-left: 4px; }
+.setting-block:last-child  { padding-right: 4px; }
+
+.setting-label {
+  font-family: var(--sans); font-size: 10px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); display: flex; align-items: center; gap: 6px;
+}
+.setting-label .badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* Difficulty controls */
+.diff-controls { display: flex; align-items: center; gap: 8px; }
+.diff-number {
+  font-family: var(--sans); font-size: 13px; font-weight: 800;
+  width: 48px; padding: 5px 6px; text-align: center;
+  border: 1.5px solid rgba(13,34,64,0.15); border-radius: 8px;
+  background: var(--offwhite); color: var(--ink);
+  -moz-appearance: textfield;
+}
+.diff-number::-webkit-outer-spin-button,
+.diff-number::-webkit-inner-spin-button { -webkit-appearance: none; }
+.diff-number:focus { outline: none; border-color: var(--blue); background: white; }
+.diff-stars { display: flex; gap: 2px; }
+.diff-star {
+  font-size: 16px; cursor: pointer; line-height: 1;
+  transition: transform 0.1s; color: #d0dae6; user-select: none;
+}
+.diff-star.lit { color: var(--gold); }
+.diff-star:hover { transform: scale(1.25); }
+.diff-tag {
+  font-family: var(--sans); font-size: 10px; font-weight: 800;
+  padding: 2px 8px; border-radius: 99px; letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.diff-tag.easy   { background: rgba(0,168,107,0.12); color: var(--green); }
+.diff-tag.medium { background: rgba(255,210,0,0.15);  color: #9a7700; }
+.diff-tag.hard   { background: rgba(244,121,32,0.12); color: var(--orange); }
+.diff-tag.expert { background: rgba(232,53,74,0.1);   color: var(--red); }
+
+/* Filename controls */
+.filename-wrap { display: flex; align-items: center; gap: 0; }
+.filename-input {
+  font-family: var(--body); font-size: 13px; font-weight: 600;
+  flex: 1; padding: 5px 9px;
+  border: 1.5px solid rgba(13,34,64,0.15);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: var(--offwhite); color: var(--ink);
+  min-width: 0;
+}
+.filename-input:focus { outline: none; border-color: var(--blue); background: white; }
+.filename-ext {
+  font-family: var(--body); font-size: 13px; font-weight: 700;
+  padding: 5px 10px;
+  border: 1.5px solid rgba(13,34,64,0.15);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  background: rgba(13,34,64,0.05); color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Folder controls */
+.folder-wrap { display: flex; flex-direction: column; gap: 5px; }
+.folder-row  { display: flex; align-items: center; gap: 6px; }
+.folder-display {
+  flex: 1; font-family: var(--body); font-size: 12px; font-weight: 600;
+  padding: 5px 9px; border: 1.5px solid rgba(13,34,64,0.15); border-radius: 8px;
+  background: var(--offwhite); color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.folder-display.active {
+  color: var(--green); border-color: rgba(0,168,107,0.35);
+  background: rgba(0,168,107,0.06);
+}
+.folder-pick-btn {
+  font-family: var(--sans); font-size: 11px; font-weight: 800;
+  padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  border: 1.5px solid rgba(13,34,64,0.18); background: white; color: var(--navy2);
+  transition: all 0.13s;
+}
+.folder-pick-btn:hover { background: var(--offwhite); }
+.folder-pick-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.folder-clear-btn {
+  font-family: var(--sans); font-size: 10px; font-weight: 800;
+  padding: 3px 8px; border-radius: 6px; cursor: pointer;
+  border: 1.5px solid rgba(232,53,74,0.25); background: rgba(232,53,74,0.06);
+  color: var(--red); transition: all 0.13s;
+}
+.folder-clear-btn:hover { background: rgba(232,53,74,0.12); }
+.folder-note {
+  font-size: 10px; color: var(--muted); line-height: 1.4;
+}
+.folder-note.warn { color: var(--orange); }
+.folder-note a { color: var(--blue); text-decoration: none; }
+
+/* PANELS */
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.panel-card {
+  background: white; border-radius: 16px;
+  border: 1px solid rgba(13,34,64,0.08);
+  box-shadow: 0 2px 12px rgba(13,34,64,0.06); overflow: hidden;
+}
+.panel-top {
+  padding: 12px 16px; display: flex; align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(13,34,64,0.07);
+}
+.panel-top.blue-top  { background: linear-gradient(90deg, var(--navy2), var(--navy)); }
+.panel-top.green-top { background: linear-gradient(90deg, #0A5C38, #0D7A4A); }
+.ptitle {
+  font-family: var(--sans); font-size: 12px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.1em; color: white;
+  display: flex; align-items: center; gap: 8px;
+}
+.ptitle .icon {
+  width: 22px; height: 22px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; background: rgba(255,255,255,0.15);
+}
+.pctas { display: flex; gap: 6px; align-items: center; }
+.ptag {
+  font-family: var(--sans); font-size: 10px; font-weight: 700;
+  padding: 3px 9px; border-radius: 99px; letter-spacing: 0.05em;
+}
+.ptag.blue   { background: rgba(0,147,208,0.3); color: var(--cyan); }
+.ptag.orange { background: rgba(244,121,32,0.25); color: var(--orange2); }
+.ptag.red    { background: rgba(232,53,74,0.25); color: #FF7085; }
+.pbtn {
+  font-family: var(--sans); font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 99px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+  color: white; letter-spacing: 0.04em; transition: all 0.15s;
+}
+.pbtn:hover { background: rgba(255,255,255,0.2); }
+
+textarea {
+  width: 100%; height: 300px;
+  font-family: 'Courier New', monospace; font-size: 12px;
+  line-height: 1.7; padding: 16px;
+  background: white; border: none; outline: none;
+  color: var(--ink); resize: none; display: block;
+}
+textarea[readonly] { background: #f6fafd; color: #2a5070; }
+textarea::placeholder { color: #b0c4d8; font-style: italic; }
+
+/* ACTION BAR */
+.actions-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  font-family: var(--sans); font-size: 14px; font-weight: 800;
+  padding: 10px 22px; border-radius: 10px; cursor: pointer;
+  border: none; transition: all 0.15s; letter-spacing: 0.01em;
+  display: flex; align-items: center; gap: 7px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  color: white; box-shadow: 0 4px 16px rgba(0,147,208,0.4);
+}
+.btn-primary:hover { box-shadow: 0 6px 22px rgba(0,147,208,0.55); transform: translateY(-1px); }
+.btn-orange {
+  background: linear-gradient(135deg, var(--orange), var(--orange2));
+  color: white; box-shadow: 0 4px 12px rgba(244,121,32,0.35);
+}
+.btn-orange:hover { box-shadow: 0 6px 18px rgba(244,121,32,0.5); transform: translateY(-1px); }
+.btn-teal {
+  background: linear-gradient(135deg, #00A86B, #00C97F);
+  color: white; box-shadow: 0 4px 12px rgba(0,168,107,0.35);
+}
+.btn-teal:hover { box-shadow: 0 6px 18px rgba(0,168,107,0.5); transform: translateY(-1px); }
+.btn-teal:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-green {
+  background: linear-gradient(135deg, var(--green), #00C97F);
+  color: white; box-shadow: 0 4px 12px rgba(0,168,107,0.35);
+}
+.btn-green:hover { box-shadow: 0 6px 18px rgba(0,168,107,0.5); transform: translateY(-1px); }
+.btn-ghost {
+  background: white; color: var(--navy);
+  border: 1.5px solid rgba(13,34,64,0.15);
+}
+.btn-ghost:hover { border-color: rgba(13,34,64,0.3); background: var(--offwhite); }
+.status-pill {
+  font-family: var(--sans); font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 99px;
+  letter-spacing: 0.03em; display: none; align-items: center; gap: 6px;
+}
+.status-pill.ok   { background: #E6F9F0; color: #0A7A4A; display: flex; }
+.status-pill.err  { background: #FFF0F1; color: #C42038; display: flex; }
+.status-pill.info { background: #E6F4FC; color: #0068A0; display: flex; }
+
+/* GUIDE */
+.guide-card {
+  background: white; border-radius: 16px;
+  border: 1px solid rgba(13,34,64,0.08);
+  box-shadow: 0 2px 12px rgba(13,34,64,0.06); overflow: hidden;
+}
+.guide-header {
+  background: linear-gradient(90deg, var(--orange), var(--orange2));
+  padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+}
+.guide-header-title {
+  font-family: var(--sans); font-size: 12px; font-weight: 800;
+  color: white; text-transform: uppercase; letter-spacing: 0.1em;
+  display: flex; align-items: center; gap: 8px;
+}
+.guide-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.guide-col { padding: 14px 18px; }
+.guide-col:first-child { border-right: 1px solid rgba(13,34,64,0.07); }
+.guide-col h3 {
+  font-family: var(--sans); font-size: 10px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px;
+}
+.code-block {
+  font-family: 'Courier New', monospace; font-size: 11px;
+  line-height: 1.85; background: var(--offwhite);
+  padding: 12px 14px; border-radius: 8px;
+  border-left: 3px solid var(--blue); color: var(--navy2);
+}
+.code-block .hl  { color: var(--blue);   font-weight: 700; }
+.code-block .hl2 { color: var(--orange); font-weight: 700; }
+.code-block .hl3 { color: var(--green);  font-weight: 700; }
+.guide-rules { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.rule-row { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #3a5a7a; line-height: 1.5; }
+.rule-dot {
+  width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; margin-top: 1px;
+}
+.rule-dot.b { background: rgba(0,147,208,0.15); color: var(--blue); }
+.rule-dot.o { background: rgba(244,121,32,0.15); color: var(--orange); }
+.rule-dot.g { background: rgba(0,168,107,0.15); color: var(--green); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--navy); border-radius: 14px; padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100; max-width: 300px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--orange));
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.toast-text .tt { font-family: var(--sans); font-size: 12px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; }
+.toast-text .tb { font-size: 13px; color: white; margin-top: 2px; }
+
+/* CONFETTI */
+.confetti-piece {
+  position: fixed; pointer-events: none; z-index: 200;
+  animation: cffall 1.3s ease-in forwards;
+}
+@keyframes cffall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy); padding: 14px 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 3px solid var(--blue);
+}
+footer .fl { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 600; }
+footer .fr { display: flex; gap: 8px; align-items: center; }
+.fp {
+  font-family: var(--sans); font-size: 9px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 99px;
+}
+.fp.blue   { background: rgba(0,147,208,0.2); color: var(--cyan); }
+.fp.orange { background: rgba(244,121,32,0.2); color: var(--orange2); }
+
+@media (max-width: 720px) {
+  header, main, footer { padding-left: 1rem; padding-right: 1rem; }
+  .hero { padding: 1rem; flex-direction: column; }
+  .hero-stats { width: 100%; justify-content: space-between; }
+  .panels { grid-template-columns: 1fr; }
+  .guide-body { grid-template-columns: 1fr; }
+  .guide-col:first-child { border-right: none; border-bottom: 1px solid rgba(13,34,64,0.07); }
+  .steps { display: none; }
+  textarea { height: 220px; }
+  .settings-strip { grid-template-columns: 1fr; }
+  .setting-block { border-right: none !important; border-bottom: 1px solid rgba(13,34,64,0.08); padding: 10px 4px !important; }
+  .setting-block:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-shield"><span>UoP</span></div>
+    <div class="logo-text">
+      <div class="top">University of the People</div>
+      <div class="main">MCQ Converter</div>
+      <div class="sub">The Education Revolution</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="xp-bar-wrap">
+      <span class="xp-label">XP</span>
+      <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    </div>
+    <div class="level-badge" id="level-badge">Lv 1</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg-dot" style="width:180px;height:180px;right:-30px;top:-50px;"></div>
+  <div class="hero-bg-dot" style="width:90px;height:90px;left:42%;bottom:-25px;"></div>
+  <div class="hero-text">
+    <h2>Turn MCQs into <em>Brightspace-Ready</em> CSV</h2>
+    <p>Paste your questions · Click Convert · Download &amp; Import. Up to 30 questions per batch.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat blue">
+      <div class="val" id="stat-q">0</div>
+      <div class="lbl">Detected</div>
+    </div>
+    <div class="hstat orange">
+      <div class="val" id="stat-converted">0</div>
+      <div class="lbl">Converted</div>
+    </div>
+    <div class="hstat green">
+      <div class="val" id="stat-total">0</div>
+      <div class="lbl">All Time</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="steps">
+    <div class="step active" id="step1"><div class="step-num">1</div> Paste Questions</div>
+    <div class="step" id="step2"><div class="step-num">2</div> Convert</div>
+    <div class="step" id="step3"><div class="step-num">3</div> Download CSV</div>
+  </div>
+
+  <!-- ── SETTINGS STRIP ── -->
+  <div class="settings-strip">
+
+    <!-- ① Difficulty Level -->
+    <div class="setting-block">
+      <div class="setting-label">
+        <div class="badge-dot" style="background:var(--gold)"></div>
+        Difficulty Level
+      </div>
+      <div class="diff-controls">
+        <input class="diff-number" id="diff-score" type="number" min="1" max="10" value="1"
+          oninput="syncDiff('input',this.value)" onchange="syncDiff('change',this.value)">
+        <div class="diff-stars" id="diff-stars">
+          <span class="diff-star lit" onclick="setDiff(2)">★</span>
+          <span class="diff-star"     onclick="setDiff(4)">★</span>
+          <span class="diff-star"     onclick="setDiff(6)">★</span>
+          <span class="diff-star"     onclick="setDiff(8)">★</span>
+          <span class="diff-star"     onclick="setDiff(10)">★</span>
+        </div>
+        <span class="diff-tag easy" id="diff-tag">Easy</span>
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;">
+        Stored as <code>Difficulty,N</code> row in CSV
+      </div>
+    </div>
+
+    <!-- ② Filename -->
+    <div class="setting-block">
+      <div class="setting-label">
+        <div class="badge-dot" style="background:var(--blue)"></div>
+        Output Filename
+      </div>
+      <div class="filename-wrap">
+        <input class="filename-input" id="filename-input" type="text"
+          value="brightspace_questions" placeholder="brightspace_questions">
+        <div class="filename-ext">.csv</div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px;">
+        Edit the name before downloading
+      </div>
+    </div>
+
+    <!-- ③ Save Folder -->
+    <div class="setting-block">
+      <div class="setting-label">
+        <div class="badge-dot" style="background:var(--green)"></div>
+        Save-to Folder
+      </div>
+      <div class="folder-wrap">
+        <div class="folder-row">
+          <div class="folder-display" id="folder-display">Default downloads</div>
+          <button class="folder-pick-btn" id="folder-pick-btn" onclick="pickFolder()">📁 Choose</button>
+        </div>
+        <div class="folder-row" id="folder-clear-row" style="display:none;">
+          <button class="folder-clear-btn" onclick="clearFolder()">✕ Clear</button>
+          <span style="font-size:10px;color:var(--muted);" id="folder-file-count"></span>
+        </div>
+        <div class="folder-note" id="folder-note">
+          Chrome &amp; Edge only · <a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_API" target="_blank">File System Access API</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── PANELS ── -->
+  <div class="panels">
+    <div class="panel-card">
+      <div class="panel-top blue-top">
+        <div class="ptitle"><div class="icon">📝</div> Input — Raw MCQ</div>
+        <div class="pctas">
+          <span class="ptag blue" id="q-badge">0 / 30 Q</span>
+          <button class="pbtn" onclick="loadExample()">Load Example</button>
+          <button class="pbtn" onclick="clearInput()">Clear</button>
+        </div>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="Paste your MCQ questions here…
+
+What type of programming construct allows a program to choose different actions based on evaluated conditions?
+A. Iteration loops
+B. Branching structures
+C. Coroutines
+D. Exception handlers
+Correct Answer: B
+
+Separate each question with a blank line."></textarea>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-top green-top">
+        <div class="ptitle"><div class="icon">✅</div> Output — Brightspace CSV</div>
+        <div class="pctas">
+          <span class="ptag orange" id="out-badge">Ready to export</span>
+          <button class="pbtn" onclick="copyOutput()">Copy All</button>
+        </div>
+      </div>
+      <textarea id="output" readonly placeholder="Your Brightspace-ready CSV will appear here after converting…"></textarea>
+    </div>
+  </div>
+
+  <!-- ── ACTION BAR ── -->
+  <div class="actions-bar">
+    <button class="btn btn-primary" onclick="convert()">⚡ Convert Now</button>
+    <button class="btn btn-orange" onclick="downloadCSV()">⬇ Download</button>
+    <button class="btn btn-teal" id="save-folder-btn" onclick="saveToFolder()" disabled title="Pick a folder first">📁 Save to Folder</button>
+    <button class="btn btn-green" onclick="copyOutput()">📋 Copy CSV</button>
+    <button class="btn btn-ghost" onclick="clearAll()">🗑 Clear All</button>
+    <div class="status-pill" id="status"></div>
+  </div>
+
+  <!-- ── GUIDE ── -->
+  <div class="guide-card">
+    <div class="guide-header">
+      <div class="guide-header-title">📖 Format Guide</div>
+      <span style="font-family:var(--sans);font-size:10px;font-weight:700;color:rgba(255,255,255,0.75);letter-spacing:0.05em;">BRIGHTSPACE MC FORMAT</span>
+    </div>
+    <div class="guide-body">
+      <div class="guide-col">
+        <h3>Expected Input</h3>
+        <div class="code-block">
+<span class="hl">Question text on one or more lines</span><br>
+A. Option one<br>
+B. Option two<br>
+C. Option three<br>
+D. Option four<br>
+<span class="hl2">Correct Answer: B</span>
+        </div>
+        <div class="guide-rules">
+          <div class="rule-row"><div class="rule-dot b">A</div> Options use <code>A.</code> or <code>A)</code> — supports A through E</div>
+          <div class="rule-row"><div class="rule-dot o">✓</div> End each question with <code>Correct Answer: X</code></div>
+          <div class="rule-row"><div class="rule-dot g">¶</div> Separate questions with one blank line</div>
+        </div>
+      </div>
+      <div class="guide-col">
+        <h3>Generated Output</h3>
+        <div class="code-block">
+NewQuestion,MC<br>
+<span class="hl">Difficulty,1</span><br>
+QuestionText,<span class="hl2">"Question text here"</span><br>
+Points,1<br>
+Option,<span class="hl2">0</span>,"Option one"<br>
+Option,<span class="hl3">100</span>,"Option two"<br>
+Option,<span class="hl2">0</span>,"Option three"
+        </div>
+        <div class="guide-rules">
+          <div class="rule-row"><div class="rule-dot g">💯</div> Correct answer = <code>100</code> points, wrong = <code>0</code></div>
+          <div class="rule-row"><div class="rule-dot b">★</div> Difficulty row added from the setting above</div>
+          <div class="rule-row"><div class="rule-dot o">30</div> Maximum 30 questions per conversion batch</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="fl">University of the People · MCQ → Brightspace CSV Tool · Works Offline · No Data Sent Anywhere</div>
+  <div class="fr">
+    <span class="fp blue">Client-side only</span>
+    <span class="fp orange">Max 30 Q</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toast-icon">🏆</div>
+  <div class="toast-text">
+    <div class="tt" id="toast-title">Achievement!</div>
+    <div class="tb" id="toast-body">You did something great</div>
+  </div>
+</div>
+
+<script>
+/* ─── DOM refs ─── */
+const inputEl   = document.getElementById('input');
+const outputEl  = document.getElementById('output');
+const statusEl  = document.getElementById('status');
+const qBadge    = document.getElementById('q-badge');
+const outBadge  = document.getElementById('out-badge');
+const statQ     = document.getElementById('stat-q');
+const statConv  = document.getElementById('stat-converted');
+const statTotal = document.getElementById('stat-total');
+const xpFill    = document.getElementById('xp-fill');
+const lvlBadge  = document.getElementById('level-badge');
+
+/* ─── State ─── */
+let lastCSV = '';
+let totalConverted = 0;
+let xp = 0;
+let folderHandle = null;
+
+const LEVEL_THRESHOLDS = [0, 100, 300, 600, 1000, 2000];
+const LEVEL_NAMES = ['Newcomer','Educator I','Educator II','Scholar','Expert','Master'];
+
+/* ═══════════════════════════════════════════
+   ① DIFFICULTY
+═══════════════════════════════════════════ */
+const DIFF_INFO = [
+  null,
+  { label:'Easy',   cls:'easy'   },  // 1
+  { label:'Easy',   cls:'easy'   },  // 2
+  { label:'Medium', cls:'medium' },  // 3
+  { label:'Medium', cls:'medium' },  // 4
+  { label:'Medium', cls:'medium' },  // 5
+  { label:'Hard',   cls:'hard'   },  // 6
+  { label:'Hard',   cls:'hard'   },  // 7
+  { label:'Hard',   cls:'hard'   },  // 8
+  { label:'Expert', cls:'expert' },  // 9
+  { label:'Expert', cls:'expert' },  // 10
+];
+
+function setDiff(v) {
+  v = Math.max(1, Math.min(10, parseInt(v) || 1));
+  document.getElementById('diff-score').value = v;
+  renderDiff(v);
+}
+
+function syncDiff(event, raw) {
+  const v = Math.max(1, Math.min(10, parseInt(raw) || 1));
+  if (event === 'change') document.getElementById('diff-score').value = v;
+  renderDiff(v);
+}
+
+function renderDiff(v) {
+  v = Math.max(1, Math.min(10, parseInt(v) || 1));
+  const stars = document.querySelectorAll('.diff-star');
+  // Each star covers 2 points (1-2, 3-4, 5-6, 7-8, 9-10)
+  stars.forEach((s, i) => {
+    s.classList.toggle('lit', v >= (i + 1) * 2 - 1);
+  });
+  const info = DIFF_INFO[v] || DIFF_INFO[10];
+  const tag = document.getElementById('diff-tag');
+  tag.textContent = info.label;
+  tag.className = 'diff-tag ' + info.cls;
+}
+
+function getDifficulty() {
+  return Math.max(1, Math.min(10, parseInt(document.getElementById('diff-score').value) || 1));
+}
+
+/* ═══════════════════════════════════════════
+   ② FILENAME
+═══════════════════════════════════════════ */
+function getFilename() {
+  const raw = document.getElementById('filename-input').value.trim();
+  const safe = (raw || 'brightspace_questions')
+    .replace(/[<>:"/\\|?*\x00-\x1f]/g, '_')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_|_$/g, '');
+  return (safe || 'brightspace_questions') + '.csv';
+}
+
+/* ═══════════════════════════════════════════
+   ③ FOLDER (File System Access API)
+═══════════════════════════════════════════ */
+const fsaSupported = ('showDirectoryPicker' in window);
+
+(function initFolder() {
+  const note = document.getElementById('folder-note');
+  const btn  = document.getElementById('folder-pick-btn');
+  if (!fsaSupported) {
+    note.textContent = 'Folder picker requires Chrome or Edge. Files will download normally.';
+    note.className = 'folder-note warn';
+    btn.disabled = true;
+    btn.title = 'Not supported in this browser';
+  }
+})();
+
+async function pickFolder() {
+  if (!fsaSupported) { showToast('🚫', 'Not Supported', 'Use Chrome or Edge for folder picking'); return; }
+  try {
+    const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+    folderHandle = handle;
+    updateFolderUI();
+    showToast('📁', 'Folder Selected!', handle.name);
+  } catch (e) {
+    if (e.name !== 'AbortError') showToast('⚠️', 'Error', e.message);
+  }
+}
+
+async function updateFolderUI() {
+  const display   = document.getElementById('folder-display');
+  const clearRow  = document.getElementById('folder-clear-row');
+  const saveBtn   = document.getElementById('save-folder-btn');
+  const countEl   = document.getElementById('folder-file-count');
+
+  if (!folderHandle) {
+    display.textContent = 'Default downloads';
+    display.className = 'folder-display';
+    clearRow.style.display = 'none';
+    saveBtn.disabled = true;
+    return;
+  }
+  display.textContent = '📁 ' + folderHandle.name;
+  display.className = 'folder-display active';
+  clearRow.style.display = 'flex';
+  saveBtn.disabled = false;
+
+  try {
+    let count = 0;
+    for await (const [, entry] of folderHandle.entries()) {
+      if (entry.kind === 'file' && entry.name.endsWith('.csv')) count++;
+    }
+    countEl.textContent = count + ' .csv file' + (count !== 1 ? 's' : '') + ' in folder';
+  } catch { countEl.textContent = ''; }
+}
+
+function clearFolder() {
+  folderHandle = null;
+  updateFolderUI();
+  showToast('✕', 'Folder Cleared', 'Files will download normally');
+}
+
+/* ═══════════════════════════════════════════
+   EXAMPLE + STATS
+═══════════════════════════════════════════ */
+const EXAMPLE = `What type of programming construct allows a program to choose different actions based on evaluated conditions?
+A. Iteration loops
+B. Branching structures
+C. Coroutines
+D. Exception handlers
+Correct Answer: B
+
+Which data structure operates on a Last-In, First-Out (LIFO) principle?
+A. Queue
+B. Linked List
+C. Stack
+D. Tree
+Correct Answer: C
+
+What does CSS stand for in web development?
+A. Computer Style Sheets
+B. Cascading Style Sheets
+C. Creative Style System
+D. Coded Styling Syntax
+Correct Answer: B`;
+
+function loadExample() {
+  inputEl.value = EXAMPLE;
+  updateStats();
+  setStep(1);
+  showToast('📝', 'Example Loaded!', '3 sample questions ready to convert');
+}
+
+function parseBlocks(raw) {
+  return raw.trim().split(/\n[ \t]*\n+/).map(b => b.trim()).filter(Boolean);
+}
+
+function parseQuestion(block) {
+  const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+  if (lines.length < 3) return null;
+  const correctIdx = lines.findIndex(l => /^correct\s*answer\s*[:\-]/i.test(l));
+  if (correctIdx === -1) return null;
+  const cm = lines[correctIdx].match(/[:\-]\s*([A-Ea-e])/);
+  if (!cm) return null;
+  const correctLetter = cm[1].toUpperCase();
+  const optionLines = lines.filter(l => /^[A-Ea-e][.\)]\s+/.test(l));
+  if (optionLines.length < 2) return null;
+  const questionLines = [];
+  for (const l of lines) {
+    if (/^[A-Ea-e][.\)]\s+/.test(l)) break;
+    if (/^correct\s*answer/i.test(l)) break;
+    questionLines.push(l);
+  }
+  const questionText = questionLines.join(' ').trim();
+  if (!questionText) return null;
+  const options = optionLines.map(l => {
+    const m = l.match(/^([A-Ea-e])[.\)]\s+(.*)/);
+    return m ? { letter: m[1].toUpperCase(), text: m[2].trim() } : null;
+  }).filter(Boolean);
+  return { questionText, options, correctLetter };
+}
+
+function escCSV(val) { return '"' + val.replace(/"/g, '""') + '"'; }
+
+function toCSV(q, difficulty) {
+  return [
+    'NewQuestion,MC',
+    'Difficulty,' + difficulty,
+    'QuestionText,' + escCSV(q.questionText),
+    'Points,1',
+    ...q.options.map(o => 'Option,' + (o.letter === q.correctLetter ? 100 : 0) + ',' + escCSV(o.text))
+  ].join('\n');
+}
+
+function updateStats() {
+  const raw = inputEl.value;
+  const blocks = raw.trim() ? parseBlocks(raw) : [];
+  const n = blocks.length;
+  statQ.textContent = n;
+  qBadge.textContent = n + ' / 30 Q';
+  qBadge.className = 'ptag ' + (n > 30 ? 'red' : 'blue');
+  if (n > 0) setStep(1);
+}
+
+function setStep(s) {
+  ['step1','step2','step3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'step' + (i < s ? ' done' : i === s ? ' active' : '');
+  });
+}
+
+function setStatus(msg, type) {
+  statusEl.textContent = msg;
+  statusEl.className = 'status-pill ' + type;
+}
+
+function addXP(amount) {
+  xp += amount;
+  let lvl = 0;
+  for (let i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--) {
+    if (xp >= LEVEL_THRESHOLDS[i]) { lvl = i; break; }
+  }
+  const nextThresh = LEVEL_THRESHOLDS[lvl + 1] || (LEVEL_THRESHOLDS[lvl] * 2);
+  const prevThresh = LEVEL_THRESHOLDS[lvl];
+  const pct = Math.min(100, ((xp - prevThresh) / (nextThresh - prevThresh)) * 100);
+  xpFill.style.width = pct + '%';
+  lvlBadge.textContent = 'Lv ' + (lvl + 1) + ' · ' + (LEVEL_NAMES[lvl] || 'Master');
+}
+
+let toastTimer;
+function showToast(icon, title, body) {
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-body').textContent = body;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function spawnConfetti(n) {
+  const colors = ['#0093D0','#00C8F0','#FFD200','#F47920','#00A86B','#FBAA3C','#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    const isCircle = Math.random() > 0.5;
+    el.style.cssText = [
+      'left:' + Math.random() * 100 + 'vw', 'top:0',
+      'background:' + colors[Math.floor(Math.random() * colors.length)],
+      'animation-delay:' + (Math.random() * 0.6) + 's',
+      'animation-duration:' + (0.9 + Math.random() * 0.7) + 's',
+      'width:' + (5 + Math.random() * 7) + 'px',
+      'height:' + (5 + Math.random() * 7) + 'px',
+      'border-radius:' + (isCircle ? '50%' : '2px')
+    ].join(';');
+    document.body.appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+  }
+}
+
+/* ═══════════════════════════════════════════
+   CONVERT
+═══════════════════════════════════════════ */
+function convert() {
+  const raw = inputEl.value.trim();
+  if (!raw) { setStatus('⚠ Paste some questions first', 'err'); return; }
+  const blocks = parseBlocks(raw);
+  if (blocks.length > 30) {
+    setStatus('⚠ Max 30 questions (' + blocks.length + ' found) — split into batches', 'err'); return;
+  }
+  const difficulty = getDifficulty();
+  const results = [], errors = [];
+  blocks.forEach((b, i) => {
+    const q = parseQuestion(b);
+    if (!q) errors.push('Q' + (i + 1));
+    else results.push(toCSV(q, difficulty));
+  });
+  if (results.length === 0) {
+    setStatus('✗ No valid questions found — check your format', 'err');
+    outputEl.value = ''; lastCSV = '';
+    outBadge.textContent = 'No output yet';
+    return;
+  }
+  lastCSV = results.join('\n\n');
+  outputEl.value = lastCSV;
+  totalConverted += results.length;
+  statConv.textContent = results.length;
+  statTotal.textContent = totalConverted;
+  outBadge.textContent = results.length + ' Q · Difficulty ' + difficulty;
+  setStep(2);
+  addXP(results.length * 20);
+
+  if (errors.length > 0) {
+    setStatus('⚠ ' + results.length + ' converted · Skipped: ' + errors.join(', '), 'err');
+    showToast('⚠️', 'Partial Success', results.length + ' ok, ' + errors.length + ' skipped');
+  } else {
+    setStatus('✓ ' + results.length + ' Q converted · Difficulty ' + difficulty + '/10', 'ok');
+    if (results.length >= 10) {
+      spawnConfetti(70);
+      showToast('🏆', 'Power Educator!', results.length + ' questions in one shot!');
+    } else if (results.length >= 5) {
+      spawnConfetti(35);
+      showToast('🎯', 'Great Work!', results.length + ' questions ready for Brightspace');
+    } else {
+      showToast('✅', 'Converted!', results.length + ' question' + (results.length > 1 ? 's' : '') + ' ready to import');
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════
+   DOWNLOAD (normal anchor)
+═══════════════════════════════════════════ */
+function downloadCSV() {
+  if (!lastCSV) { setStatus('⚠ Convert first!', 'err'); return; }
+  const fname = getFilename();
+  const blob = new Blob([lastCSV], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  setStep(3);
+  setStatus('✓ Downloaded as ' + fname, 'ok');
+  showToast('🎓', 'Ready to Import!', fname + ' saved');
+  spawnConfetti(25);
+}
+
+/* ═══════════════════════════════════════════
+   SAVE TO FOLDER (File System Access API)
+═══════════════════════════════════════════ */
+async function saveToFolder() {
+  if (!lastCSV) { setStatus('⚠ Convert first!', 'err'); return; }
+  if (!folderHandle) { showToast('📁', 'No Folder', 'Pick a folder first'); return; }
+  const fname = getFilename();
+  try {
+    const perm = await folderHandle.requestPermission({ mode: 'readwrite' });
+    if (perm !== 'granted') { showToast('🚫', 'Permission Denied', 'Could not write to that folder'); return; }
+    const fileHandle = await folderHandle.getFileHandle(fname, { create: true });
+    const writable   = await fileHandle.createWritable();
+    await writable.write(lastCSV);
+    await writable.close();
+    setStep(3);
+    setStatus('✓ Saved to ' + folderHandle.name + '/' + fname, 'ok');
+    showToast('📁', 'Saved!', folderHandle.name + '/' + fname);
+    spawnConfetti(25);
+    updateFolderUI();
+  } catch (e) {
+    showToast('⚠️', 'Save Failed', e.message);
+    setStatus('✗ ' + e.message, 'err');
+  }
+}
+
+/* ═══════════════════════════════════════════
+   COPY / CLEAR
+═══════════════════════════════════════════ */
+function copyOutput() {
+  if (!lastCSV) { setStatus('⚠ Nothing to copy yet — convert first', 'err'); return; }
+  navigator.clipboard.writeText(lastCSV)
+    .then(() => { setStatus('✓ Copied to clipboard!', 'ok'); showToast('📋', 'Copied!', 'CSV is in your clipboard'); })
+    .catch(() => { outputEl.select(); document.execCommand('copy'); setStatus('✓ Copied!', 'ok'); });
+}
+
+function clearInput() {
+  inputEl.value = '';
+  updateStats();
+  setStatus('', '');
+}
+
+function clearAll() {
+  inputEl.value = ''; outputEl.value = '';
+  lastCSV = '';
+  statQ.textContent = 0; statConv.textContent = 0;
+  qBadge.textContent = '0 / 30 Q'; qBadge.className = 'ptag blue';
+  outBadge.textContent = 'Ready to export';
+  setStep(0); setStatus('', '');
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+inputEl.addEventListener('input', updateStats);
+renderDiff(1);
+updateFolderUI();
+</script>
+</body>
+</html>
